@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Runs BEFORE the page is drawn, so dark mode users never see a white flash.
+        // Use the saved choice, or else follow the computer's setting.
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (savedTheme === null && prefersDark)) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+<body>
+    <main class="card">
+        <button id="themeToggle" type="button"></button>
+        <h1><span class="sparkle">✨</span> My To-Do List <span class="sparkle">🌸</span></h1>
+
+        <form id="taskForm">
+            <label for="taskInput">New Task:</label>
+            <input placeholder="Add a new task" id="taskInput" autocomplete="off">
+            <button id="addTaskButton" type="submit">Add Task</button>
+        </form>
+
+        <div class="filters">
+            <button class="filterButton" type="button" data-filter="all">All</button>
+            <button class="filterButton" type="button" data-filter="active">Active</button>
+            <button class="filterButton" type="button" data-filter="done">Done</button>
+        </div>
+
+        <ol id="taskList"></ol>
+        <p class="empty" id="emptyMessage">Nothing to do yet... add something sweet! 🍓</p>
+        <p class="counter" id="counter"></p>
+        <button id="clearCompletedButton" type="button">Clear completed 🧹</button>
+    </main>
+
+    <!-- Custom "Are you sure?" pop-up (hidden until we open it) -->
+    <dialog id="confirmDialog">
+        <div class="dialogContent">
+            <p class="dialogEmoji" id="confirmEmoji"></p>
+            <p id="confirmMessage"></p>
+            <div class="dialogButtons">
+                <button id="cancelButton" type="button"></button>
+                <button id="confirmButton" type="button"></button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
